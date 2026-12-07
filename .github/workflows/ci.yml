@@ -25,9 +25,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.5'
+          version: '0.13.10'
           python-version: '3.11'
           enable-cache: 'false'
           activate-environment: 'true'
@@ -52,7 +52,7 @@ jobs:
         with:
           node-version: '24.21.0'
           package-manager-cache: false
-      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-cache@dda7fa9d75d637dc6ba955393cf4e1bda99e1d1b # v0.6.201
       - name: Lint and build
         run: |
           npm ci --no-audit
@@ -66,9 +66,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: '0.13.5'
+          version: '0.13.10'
           enable-cache: 'false'
       - name: Semgrep CI rules
         run: uvx semgrep@1.182.1 scan --error --metrics off --config p/ci
@@ -78,7 +78,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
-      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
 
   workflows:
     runs-on: ubuntu-26.04
@@ -88,9 +88,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@6bf36eb2f06db5cfee754b34f0fd3a0783f0dcb5 # v0.6.178
+      - uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/hosted-sdk@dda7fa9d75d637dc6ba955393cf4e1bda99e1d1b # v0.6.201
         with:
-          tools: zizmor@1.32.0
+          tools: zizmor@1.33.1
       - name: Install actionlint 1.7.12 and gitleaks 8.30.1, checked against their digests
         run: |
           set -euo pipefail
